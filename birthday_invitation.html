@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invito Speciale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .question {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-yes {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .btn-no {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-no:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+        
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+        
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+        
+        .emoji {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🎉</div>
+        <h1>Invito Speciale!</h1>
+        <div class="question">
+            Vuoi venire a casa mia per il tuo compleanno?
+        </div>
+        
+        <div class="options">
+            <button class="btn-yes" onclick="handleYes()">✓ Sì</button>
+            <button class="btn-no" onclick="handleNo()">✗ No</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        function handleYes() {
+            const msg = document.getElementById('message');
+            msg.className = 'message success';
+            msg.style.display = 'block';
+            msg.innerHTML = '🎊 Congratulazioni!<br>Non te ne pentirai! 🎂';
+        }
+        
+        function handleNo() {
+            const msg = document.getElementById('message');
+            msg.className = 'message error';
+            msg.style.display = 'block';
+            msg.innerHTML = '❌ Risposta sbagliata!<br>Riprova! 😄';
+        }
+    </script>
+</body>
+</html>
